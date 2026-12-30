@@ -1,0 +1,32 @@
+schema_version: 1
+kind: idea
+stage: v_sketch
+next_stage: v_draft
+target_mvp_tag: v0.1
+family: PLT
+target_repository: COPUR/chief-orchestrator
+summary: >-
+  Replace ad-hoc scheduled queue-release routines with EDA/DDD choreography
+  using a PostgreSQL append-only event store, transactional outbox, and
+  Temporal-native bounded-context workflows, including periodic GitHub
+  repository discovery and 1-hour Decision escalation to Telegram.
+bounded_contexts:
+  - intake
+  - gating
+  - backlog
+  - dispatch
+  - delivery
+  - debt
+  - decision
+artifacts:
+  hld: docs/HLD.md
+  implementation_design: docs/IMPLEMENTATION_DESIGN.md
+  exceptions: docs/EXCEPTIONS.md
+  recovery: docs/RECOVERY.md
+  coe_thresholds: docs/COE_THRESHOLDS.md
+  features:
+    - features/choreography_queues.feature
+    - features/github_repo_discovery.feature
+    - features/event_store_outbox.feature
+    - features/decision_escalation.feature
+    - features/intake_integrity_and_recovery.feature
